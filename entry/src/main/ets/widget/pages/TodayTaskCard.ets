@@ -1,6 +1,6 @@
-const storage: LocalStorage = new LocalStorage();
+let cardStorage = new LocalStorage();
 
-@Entry(storage)
+@Entry(cardStorage)
 @Component
 struct TodayTaskCard {
   @LocalStorageProp('task1Id') task1Id: string = '';
@@ -37,108 +37,137 @@ struct TodayTaskCard {
       .padding({ left: 13, right: 13 })
       .onClick(() => {
         postCardAction(this, {
-          action: 'router', abilityName: 'EntryAbility', params: { source: 'CalTaskCard' }
+          action: 'router',
+          abilityName: 'EntryAbility',
+          params: { source: 'CalTaskCard' }
         });
       })
 
       if (this.task1Id.length > 0) {
         Row({ space: 8 }) {
-        Text(this.task1Completed ? '✓' : '')
-          .width(17).height(17).textAlign(TextAlign.Center).fontSize(11).fontWeight(FontWeight.Bold)
-          .fontColor($r('app.color.checkmark_text'))
-          .backgroundColor(this.task1Completed ? $r('app.color.completed') : $r('app.color.control_fill'))
-          .border({ width: 1,
-            color: this.task1Completed ? $r('app.color.completed') : $r('app.color.control_border') }).borderRadius(9)
-          .onClick(() => {
-            if (this.task1Id.length > 0) {
+          Text(this.task1Completed ? '✓' : '○')
+            .width(20)
+            .fontSize(18)
+            .fontWeight(FontWeight.Medium)
+            .textAlign(TextAlign.Center)
+            .fontColor(this.task1Completed ? $r('app.color.completed') : $r('app.color.text_primary'))
+            .onClick(() => {
               postCardAction(this, {
                 action: 'message', params: { command: 'toggle', taskId: this.task1Id }
               });
-            }
-          })
-        Text(this.task1Title)
-          .fontSize(13)
-          .fontColor(this.task1Completed ? $r('app.color.completed') : $r('app.color.text_primary'))
-          .decoration({ type: this.task1Completed ? TextDecorationType.LineThrough : TextDecorationType.None,
-            color: $r('app.color.completed') })
-          .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).layoutWeight(1)
-        Text(this.task1Due).fontSize(9).fontColor($r('app.color.text_secondary'))
-        }.width('100%').height(30).padding({ left: 12, right: 12 })
+            })
+          Text(this.task1Title)
+            .fontSize(13)
+            .fontColor(this.task1Completed ? $r('app.color.completed') : $r('app.color.text_primary'))
+            .decoration({ type: this.task1Completed ? TextDecorationType.LineThrough : TextDecorationType.None,
+              color: $r('app.color.completed') })
+            .maxLines(1)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+            .layoutWeight(1)
+          Text(this.task1Due)
+            .fontSize(9)
+            .fontColor($r('app.color.text_secondary'))
+        }
+        .width('100%')
+        .height(30)
+        .padding({ left: 12, right: 12 })
       }
 
       if (this.task2Id.length > 0) {
         Row({ space: 8 }) {
-        Text(this.task2Completed ? '✓' : '')
-          .width(17).height(17).textAlign(TextAlign.Center).fontSize(11).fontWeight(FontWeight.Bold)
-          .fontColor($r('app.color.checkmark_text'))
-          .backgroundColor(this.task2Completed ? $r('app.color.completed') : $r('app.color.control_fill'))
-          .border({ width: 1,
-            color: this.task2Completed ? $r('app.color.completed') : $r('app.color.control_border') }).borderRadius(9)
-          .onClick(() => {
-            if (this.task2Id.length > 0) {
+          Text(this.task2Completed ? '✓' : '○')
+            .width(20)
+            .fontSize(18)
+            .fontWeight(FontWeight.Medium)
+            .textAlign(TextAlign.Center)
+            .fontColor(this.task2Completed ? $r('app.color.completed') : $r('app.color.text_primary'))
+            .onClick(() => {
               postCardAction(this, {
                 action: 'message', params: { command: 'toggle', taskId: this.task2Id }
               });
-            }
-          })
-        Text(this.task2Title)
-          .fontSize(13)
-          .fontColor(this.task2Completed ? $r('app.color.completed') : $r('app.color.text_primary'))
-          .decoration({ type: this.task2Completed ? TextDecorationType.LineThrough : TextDecorationType.None,
-            color: $r('app.color.completed') })
-          .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).layoutWeight(1)
-        Text(this.task2Due).fontSize(9).fontColor($r('app.color.text_secondary'))
-        }.width('100%').height(30).padding({ left: 12, right: 12 })
+            })
+          Text(this.task2Title)
+            .fontSize(13)
+            .fontColor(this.task2Completed ? $r('app.color.completed') : $r('app.color.text_primary'))
+            .decoration({ type: this.task2Completed ? TextDecorationType.LineThrough : TextDecorationType.None,
+              color: $r('app.color.completed') })
+            .maxLines(1)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+            .layoutWeight(1)
+          Text(this.task2Due)
+            .fontSize(9)
+            .fontColor($r('app.color.text_secondary'))
+        }
+        .width('100%')
+        .height(30)
+        .padding({ left: 12, right: 12 })
       }
 
       if (this.task3Id.length > 0) {
         Row({ space: 8 }) {
-        Text(this.task3Completed ? '✓' : '')
-          .width(17).height(17).textAlign(TextAlign.Center).fontSize(11).fontWeight(FontWeight.Bold)
-          .fontColor($r('app.color.checkmark_text'))
-          .backgroundColor(this.task3Completed ? $r('app.color.completed') : $r('app.color.control_fill'))
-          .border({ width: 1,
-            color: this.task3Completed ? $r('app.color.completed') : $r('app.color.control_border') }).borderRadius(9)
-          .onClick(() => {
-            if (this.task3Id.length > 0) {
+          Text(this.task3Completed ? '✓' : '○')
+            .width(20)
+            .fontSize(18)
+            .fontWeight(FontWeight.Medium)
+            .textAlign(TextAlign.Center)
+            .fontColor(this.task3Completed ? $r('app.color.completed') : $r('app.color.text_primary'))
+            .onClick(() => {
               postCardAction(this, {
                 action: 'message', params: { command: 'toggle', taskId: this.task3Id }
               });
-            }
-          })
-        Text(this.task3Title)
-          .fontSize(13)
-          .fontColor(this.task3Completed ? $r('app.color.completed') : $r('app.color.text_primary'))
-          .decoration({ type: this.task3Completed ? TextDecorationType.LineThrough : TextDecorationType.None,
-            color: $r('app.color.completed') })
-          .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).layoutWeight(1)
-        Text(this.task3Due).fontSize(9).fontColor($r('app.color.text_secondary'))
-        }.width('100%').height(30).padding({ left: 12, right: 12 })
+            })
+          Text(this.task3Title)
+            .fontSize(13)
+            .fontColor(this.task3Completed ? $r('app.color.completed') : $r('app.color.text_primary'))
+            .decoration({ type: this.task3Completed ? TextDecorationType.LineThrough : TextDecorationType.None,
+              color: $r('app.color.completed') })
+            .maxLines(1)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+            .layoutWeight(1)
+          Text(this.task3Due)
+            .fontSize(9)
+            .fontColor($r('app.color.text_secondary'))
+        }
+        .width('100%')
+        .height(30)
+        .padding({ left: 12, right: 12 })
       }
 
       if (this.task4Id.length > 0) {
         Row({ space: 8 }) {
-        Text(this.task4Completed ? '✓' : '')
-          .width(17).height(17).textAlign(TextAlign.Center).fontSize(11).fontWeight(FontWeight.Bold)
-          .fontColor($r('app.color.checkmark_text'))
-          .backgroundColor(this.task4Completed ? $r('app.color.completed') : $r('app.color.control_fill'))
-          .border({ width: 1,
-            color: this.task4Completed ? $r('app.color.completed') : $r('app.color.control_border') }).borderRadius(9)
-          .onClick(() => {
-            if (this.task4Id.length > 0) {
+          Text(this.task4Completed ? '✓' : '○')
+            .width(20)
+            .fontSize(18)
+            .fontWeight(FontWeight.Medium)
+            .textAlign(TextAlign.Center)
+            .fontColor(this.task4Completed ? $r('app.color.completed') : $r('app.color.text_primary'))
+            .onClick(() => {
               postCardAction(this, {
                 action: 'message', params: { command: 'toggle', taskId: this.task4Id }
               });
-            }
-          })
-        Text(this.task4Title)
+            })
+          Text(this.task4Title)
+            .fontSize(13)
+            .fontColor(this.task4Completed ? $r('app.color.completed') : $r('app.color.text_primary'))
+            .decoration({ type: this.task4Completed ? TextDecorationType.LineThrough : TextDecorationType.None,
+              color: $r('app.color.completed') })
+            .maxLines(1)
+            .textOverflow({ overflow: TextOverflow.Ellipsis })
+            .layoutWeight(1)
+          Text(this.task4Due)
+            .fontSize(9)
+            .fontColor($r('app.color.text_secondary'))
+        }
+        .width('100%')
+        .height(30)
+        .padding({ left: 12, right: 12 })
+      }
+
+      if (this.task1Id.length === 0) {
+        Text('暂无任务')
           .fontSize(13)
-          .fontColor(this.task4Completed ? $r('app.color.completed') : $r('app.color.text_primary'))
-          .decoration({ type: this.task4Completed ? TextDecorationType.LineThrough : TextDecorationType.None,
-            color: $r('app.color.completed') })
-          .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).layoutWeight(1)
-        Text(this.task4Due).fontSize(9).fontColor($r('app.color.text_secondary'))
-        }.width('100%').height(30).padding({ left: 12, right: 12 })
+          .fontColor($r('app.color.text_secondary'))
+          .margin({ top: 24 })
       }
     }
     .width('100%')
