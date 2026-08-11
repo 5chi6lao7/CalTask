@@ -1,0 +1,32 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "CalDAV 今日待办与桌面卡片"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "CalTask 今日待办"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "CalTask"
+    },
+    {
+      "name": "EntryFormAbility_desc",
+      "value": "CalTask 桌面卡片服务"
+    },
+    {
+      "name": "EntryFormAbility_label",
+      "value": "今日待办"
+    },
+    {
+      "name": "today_task_card_desc",
+      "value": "在桌面查看今日待办事项"
+    },
+    {
+      "name": "today_task_card_display_name",
+      "value": "今日待办"
+    }
+  ]
+}
